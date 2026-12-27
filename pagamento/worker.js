@@ -28,7 +28,7 @@ const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const json = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const PLANOS = { mensal: { valor: 49.9, dias: 31, nome: '1 mês', desc: 'um mês' }, anual: { valor: 499, dias: 365, nome: '1 ano', desc: 'um ano' } };
-const VELHO = 'Atualize o Motion Church: agora a colaboração é de R$ 49,90 por mês ou R$ 499,00 por ano. Feche e abra o programa para receber a versão nova.';
+const VELHO = 'Atualize o Motion Church: esta versão é antiga. Atualizar é grátis e não precisa colaborar: clique em Agora não e depois no botão Atualização, lá em cima da tela. Se ele não aparecer, baixe a versão nova em motionchurch.com.br e instale por cima. Na versão nova, a colaboração é de R$ 49,90 por mês ou R$ 499,00 por ano.';
 const api = env => (env.MP_API || 'https://api.mercadopago.com').replace(/\/$/, '');
 
 // mesmo formato do gerador do administrador (tools/chaves.js): versão 2, vence, emitido, computador, nome + assinatura
